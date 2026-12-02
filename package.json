@@ -4,13 +4,18 @@
   "description": "Electron 学习示例",
   "license": "ISC",
   "author": "zhengleizhen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhengleizhen/my-electron-app.git"
+  },
   "type": "commonjs",
   "main": "main.js",
   "scripts": {
     "start": "electron-forge start",
     "test": "echo \"Error: no test specified\" && exit 1",
     "package": "electron-forge package",
-    "make": "electron-forge make"
+    "make": "electron-forge make",
+    "release": "electron-forge release"
   },
   "devDependencies": {
     "@electron-forge/cli": "^8.0.1",
@@ -20,10 +25,12 @@
     "@electron-forge/maker-zip": "^8.0.1",
     "@electron-forge/plugin-auto-unpack-natives": "^8.0.1",
     "@electron-forge/plugin-fuses": "^8.0.1",
+    "@electron-forge/publisher-github": "^8.0.1",
     "@electron/fuses": "^2.1.3",
     "electron": "^45.5.0"
   },
   "dependencies": {
-    "electron-squirrel-startup": "^1.0.1"
+    "electron-squirrel-startup": "^1.0.1",
+    "update-electron-app": "^3.3.0"
   }
 }
