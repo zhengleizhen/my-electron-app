@@ -5,18 +5,45 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
     <meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'">
     <title>Hello from Electron renderer!</title>
+    <link rel="stylesheet" href="./styles.css"/>
   </head>
   <body>
     <h1>Hello from Electron renderer!</h1>
     <p>👋</p>
     <p id="info"></p>
-    Title: <input id="title"/>
+    表头: <input id="title"/>
     <button id="btn" type="button">Set</button>
     <p>
       <button id="btn-open" type="button">选择文件</button>
       <span id="filePath">未选择</span>
     </p>
     <p>当前值: <strong id="counter">0</strong></p>
+    <p>
+      <button id="btn-check-update" type="button">检查更新</button>
+      <span id="updateStatus">未检查</span>
+    </p>
+
+    <!-- 更新弹窗：默认隐藏，检查到新版本才显示 -->
+    <div id="updateModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>发现新版本 <span id="updateVersion"></span></h2>
+        <p class="meta">发布时间：<span id="updateDate"></span> ｜ 当前版本：<span id="updateCurrent"></span></p>
+        <h3>更新日志</h3>
+        <pre id="updateNotes"></pre>
+        <div id="updateActions">
+          <button id="btn-skip" type="button" class="secondary">跳过此版本</button>
+          <button id="btn-update-now" type="button">立即更新</button>
+        </div>
+        <div id="updateProgressBox" class="hidden">
+          <p>正在下载：<span id="updatePercent">0</span>%</p>
+          <div class="bar"><div id="updateBar" class="bar-fill"></div></div>
+        </div>
+        <div id="updateDoneBox" class="hidden">
+          <p>下载完成，重启应用即可安装。</p>
+          <button id="btn-install" type="button">重启并安装</button>
+        </div>
+      </div>
+    </div>
   </body>
   <script src="./renderer.js"></script>
 </html>
